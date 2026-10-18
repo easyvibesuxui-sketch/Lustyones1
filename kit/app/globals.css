@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Velvet: the creator site's look. The accent colour comes from Studio → Settings. */
+@theme {
+  --color-bg: #1a0b14;
+  --color-surface: #2b1220;
+  --color-raised: #3a1a2b;
+  --color-text: #f5e6d3;
+  --color-muted: #b89a8c;
+  --color-line: rgb(245 230 211 / 0.12);
+  --color-accent: var(--accent, #c9a25e);
+  --color-on-accent: #1a0b14;
+  --color-danger: #f08a8a;
+  --color-ok: #9fd4a8;
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-on-accent transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line px-5 text-sm font-medium text-text transition hover:border-accent hover:text-accent disabled:opacity-60;
+  }
+  .btn-danger {
+    @apply inline-flex min-h-9 items-center justify-center rounded-full border border-danger/40 px-4 text-sm text-danger transition hover:bg-danger/10;
+  }
+  .field {
+    @apply block w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-text placeholder:text-muted/60 focus:border-accent focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-muted;
+  }
+  .card {
+    @apply rounded-3xl border border-line bg-surface p-6;
+  }
+  .link {
+    @apply text-accent underline-offset-4 hover:underline;
+  }
+}
+
+/* Studio → Payments: only the chosen processor's fields are shown. */
+.processor-fields {
+  display: none;
+}
+form:has(input[name="processor"][value="ccbill"]:checked) .processor-fields[data-for="ccbill"],
+form:has(input[name="processor"][value="verotel"]:checked) .processor-fields[data-for="verotel"] {
+  display: block;
+}

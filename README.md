@@ -4,6 +4,9 @@ The studio's storefront for subscription-site templates sold to creators. Separa
 home, `templates`, `how-it-works`, `admin`, `pricing`, `faq` and `order` (menu order is in `lib/pages.ts`).
 Six languages (en, de, es, pt, ru, uk); visitors get theirs automatically. Hosted on GitHub Pages.
 
+`kit/` holds the real creator site that is handed over to clients: a separate app with its own
+README, not part of this static showroom.
+
 ## Run
 
 ```bash
